@@ -1,0 +1,29 @@
+# Python
+*.py[cod]
+__pycache__/
+*.pth
+*.log
+*.pot
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environments
+.venv/
+.venv2/
+venv/
+
+# Database
+db.sqlite3
+*.sqlite3
+
+# Static files
+staticfiles/
+
+# IDE
+.idea/
+.vscode/
+
+# Misc
+*.DS_Store
+.env

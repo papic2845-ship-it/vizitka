@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="RU">
+<head>
+    <meta charset="UTF-8">
+    <title>MySite</title>
+    <script>
+        (function() {
+            try {
+                var theme = localStorage.getItem('siteTheme');
+                if (theme === 'light') {
+                    document.documentElement.classList.add('light-theme');
+                }
+            } catch (e) {
+                console.warn(e);
+            }
+        })();
+    </script>
+    {%load static%}
+    <link rel="stylesheet" href="{%static 'main/css/base.css'%}">
+    <link rel="stylesheet" href="{%static 'main/css/applications.css'%}">
+    <link rel="stylesheet" href="{%static 'main/css/contacts.css'%}">
+</head>
+<body>
+    {%block content%}{%endblock%}
+    {%block scripts%}{%endblock%}
+</body>
+</html>

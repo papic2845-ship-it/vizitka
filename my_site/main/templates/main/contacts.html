@@ -1,0 +1,19 @@
+{%extends 'main/base.html'%}
+{%load static%}
+
+{%block content%}
+    <h1 class="title">Контакты</h1>
+    <img src="{%static 'main/image/phone.jpg'%}" class="phone">
+    <p class="contacts-info">
+        ФИО: Михайлов Артём Евгеньевич <br><br>
+        Тел.: +77777777777 <br><br>
+        email: korot.mimika@gmail.com
+    </p>
+
+    <div class="icon">
+        <nav>
+            <a href="https://web.telegram.org"><img src="{%static 'main/image/telegram.png'%}"></a>
+            <a href="https://vk.com"><img src="{%static 'main/image/vk.png'%}"></a>
+        </nav>
+    </div>
+{%endblock%}

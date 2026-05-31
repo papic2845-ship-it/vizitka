@@ -1,0 +1,181 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block content %}
+    <div class="stage-bar">
+        <button type="button" data-target="stage-1" class="stage-link active">Главная</button>
+        <button type="button" data-target="stage-2" class="stage-link">Услуги</button>
+        <button type="button" data-target="stage-3" class="stage-link">Примеры</button>
+        <button type="button" data-target="stage-4" class="stage-link">Контакты</button>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Переключить тему"></button>
+    </div>
+
+    <div class="page-decor page-decor-left"></div>
+    <div class="page-decor page-decor-left page-decor-alt"></div>
+    <div class="page-decor page-decor-right"></div>
+    <div class="page-decor page-decor-right page-decor-alt"></div>
+
+    <section id="stage-1" class="stage-section stage-hero">
+        <h1 class="title">Сделай<br><span class="color">сайт</span><br>своей мечты!</h1>
+        <img src="{% static 'main/image/computer.jpg' %}" class="fon" alt="Рабочий стол">
+    </section>
+
+    <section id="stage-2" class="stage-section stage-info">
+        <div class="stage-card stage-card-design">
+            <h2>Удобный дизайн</h2>
+            <p>Чёткая структура, читабельный текст и комфортное взаимодействие на любых устройствах.</p>
+        </div>
+        <div class="stage-card stage-card-style">
+            <h2>Красивый стиль</h2>
+            <p>Мягкие градиенты, современные оттенки и акценты помогают сайту выглядеть профессионально.</p>
+        </div>
+        <div class="stage-card stage-card-speed">
+            <h2>Быстрая реализация</h2>
+            <p>Ясная логика, быстрый отклик и понятная форма заявки для ваших клиентов.</p>
+        </div>
+    </section>
+
+    <section id="stage-3" class="stage-section stage-portfolio">
+        <div class="section-intro">
+            <h2>Примеры работ</h2>
+            <p>Здесь размещены проекты, которые лучше всего показывают подход к дизайну и содержанию.</p>
+        </div>
+        <div class="portfolio-preview">
+            <div class="preview-card">Сайт-визитка</div>
+            <div class="preview-card">Лендинг</div>
+            <div class="preview-card">Портфолио</div>
+        </div>
+    </section>
+
+    <section id="stage-4" class="stage-section stage-contact">
+        <h2>Контакты</h2>
+        <p>Оставь заявку или позвони — я помогу запустить сайт быстро и красиво.</p>
+        <a href="/applications" class="button button-primary">Оставить заявку</a>
+    </section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const tabs = document.querySelectorAll('.stage-bar .stage-link');
+        const sections = Array.from(document.querySelectorAll('.stage-section'));
+
+        const activateTab = (id) => {
+            tabs.forEach(tab => {
+                tab.classList.toggle('active', tab.dataset.target === id);
+            });
+        };
+
+        const getSectionMiddle = (section) => {
+            const rect = section.getBoundingClientRect();
+            return rect.top + rect.height / 2;
+        };
+
+        const updateActiveTab = () => {
+            const viewportCenter = window.innerHeight / 2;
+            let closest = { id: sections[0].id, distance: Infinity };
+
+            sections.forEach(section => {
+                const middle = getSectionMiddle(section);
+                const distance = Math.abs(middle - viewportCenter);
+                if (distance < closest.distance) {
+                    closest = { id: section.id, distance };
+                }
+            });
+
+            activateTab(closest.id);
+        };
+
+        updateActiveTab();
+        window.addEventListener('scroll', updateActiveTab, { passive: true });
+        window.addEventListener('resize', updateActiveTab);
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const target = document.getElementById(tab.dataset.target);
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        const themeToggle = document.getElementById('theme-toggle');
+        const applyTheme = (mode) => {
+            const isLight = mode === 'light';
+            document.documentElement.classList.toggle('light-theme', isLight);
+            if (themeToggle) {
+                themeToggle.classList.toggle('active', isLight);
+            }
+        };
+
+        const savedTheme = localStorage.getItem('siteTheme');
+        if (savedTheme === 'light') {
+            applyTheme('light');
+        }
+
+        if (themeToggle) {
+            themeToggle.addEventListener('click', () => {
+                const isLight = !document.documentElement.classList.contains('light-theme');
+                applyTheme(isLight ? 'light' : 'dark');
+                localStorage.setItem('siteTheme', isLight ? 'light' : 'dark');
+            });
+        }
+
+        const decorItems = document.querySelectorAll('.page-decor');
+        const decorSeeds = Array.from(decorItems).map(() => ({
+            x: Math.random() * 24 + 18,
+            y: Math.random() * 16 + 10,
+            phase: Math.random() * Math.PI * 2,
+        }));
+
+        const updateDecor = () => {
+            const scrollY = window.scrollY;
+            const scrollFactor = Math.min(scrollY / 520, 1);
+            const angle = scrollY * 0.00095;
+            const button = document.querySelector('.stage-contact .button-primary');
+            const contact = document.querySelector('.stage-contact');
+            const screenCenterX = window.innerWidth / 2;
+            const screenCenterY = window.innerHeight / 2;
+            const buttonRect = button?.getBoundingClientRect();
+            const contactRect = contact?.getBoundingClientRect();
+            const guiding = scrollFactor > 0.25 && buttonRect;
+            const contactOverlap = contactRect ? Math.min(Math.max((window.innerHeight - contactRect.top) / (window.innerHeight * 0.65), 0), 1) : 0;
+            const sinkDown = contactOverlap * 180;
+
+            decorItems.forEach((item, index) => {
+                const seed = decorSeeds[index];
+                const motionStrength = 1.1 + scrollFactor * 1.3;
+                const driftX = Math.sin(angle + seed.phase) * seed.x * motionStrength;
+                const driftY = Math.cos(angle * 0.92 + seed.phase) * seed.y * motionStrength;
+                const guideX = guiding ? (buttonRect.left + buttonRect.width / 2 - screenCenterX) * 0.06 * (index === 0 ? 0.9 : 1.15) : 0;
+                const guideY = guiding ? (buttonRect.top + buttonRect.height / 2 - screenCenterY) * 0.06 * (index === 0 ? 0.9 : 1.05) : 0;
+                const shiftX = driftX + guideX;
+                const shiftY = driftY + guideY + sinkDown;
+                const fadeIn = Math.min(0.85, Math.max(0.12, scrollY / 120));
+                const finalOpacity = fadeIn * (1 - contactOverlap * 0.7);
+
+                item.style.setProperty('--decor-translate-x', `${shiftX}px`);
+                item.style.setProperty('--decor-translate-y', `${shiftY}px`);
+                item.style.opacity = `${finalOpacity}`;
+                item.classList.toggle('visible', scrollY > 12 || scrollFactor > 0.12);
+                item.classList.toggle('guiding', Boolean(guiding));
+            });
+
+            if (button) {
+                button.classList.toggle('button-guided', Boolean(guiding));
+            }
+            if (contact) {
+                contact.classList.toggle('guided', Boolean(guiding));
+            }
+        };
+
+        const scheduleDecorUpdate = () => {
+            requestAnimationFrame(updateDecor);
+        };
+
+        updateDecor();
+        window.addEventListener('scroll', scheduleDecorUpdate, { passive: true });
+        window.addEventListener('resize', scheduleDecorUpdate);
+    });
+</script>
+{% endblock %}

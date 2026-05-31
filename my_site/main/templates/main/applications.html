@@ -1,0 +1,17 @@
+{%extends 'main/base.html'%}
+{%load static%}
+
+{%block content%}
+    <h1 class="title">Оставить заявку</h1>
+    <img src="{%static 'main/image/blank.jpg'%}" class="blankimg">
+    <p class="blank-info">
+        Остались вопросы? <br>
+        Заполните Форму <br>
+    </p>
+
+   <form method="post">
+       {%csrf_token%}
+       {{form.text}}
+       <button class="but1" type="submit">Добавить</button>
+   </form>
+{%endblock%}

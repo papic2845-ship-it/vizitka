@@ -1,0 +1,17 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Заявки — MySite{% endblock %}
+
+{% block content %}
+<section class="page-section page-listapps">
+    <div class="section-header">
+        <h1 class="title">Заявки</h1>
+        <p class="section-subtitle">Список оставленных заявок. Каждая заявка оформлена в удобном карточном виде.</p>
+    </div>
+    <div class="apps-list">
+        {% for i in list %}
+        <article class="app-card">{{ i.text }}</article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
