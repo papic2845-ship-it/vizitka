@@ -22,8 +22,12 @@
 5. В разделе `Environment` добавь переменные:
    - `DJANGO_DEBUG=False`
    - `DJANGO_ALLOWED_HOSTS=<your-app>.onrender.com`
+   - `DJANGO_CSRF_TRUSTED_ORIGINS=https://<your-app>.onrender.com`
    - `DJANGO_SECRET_KEY=<длинная-секретная-строка>`
-6. После сборки запусти `python manage.py collectstatic` на сервере, если Render не сделал это автоматически
+   - `DATABASE_URL=<postgres://...>` (опционально, если ты используешь PostgreSQL вместо sqlite)
+5. После сборки запусти `python manage.py collectstatic` на сервере, если Render не сделал это автоматически
+
+> Проект теперь поддерживает `DATABASE_URL`, поэтому можно подключить внешнюю базу данных. По умолчанию он будет использовать `sqlite:///{DB_PATH}` для локальной разработки.
 
 ### Вариант 2: PythonAnywhere
 
